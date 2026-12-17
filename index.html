@@ -4,27 +4,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#6d28d9">
-    <title>Link Internal SD</title>
+    <meta name="theme-color" content="#991b1b">
+    <title>Link Internal SD - Edisi Natal</title>
     
-   <link rel="stylesheet" href="output.css">
+    <!-- Tailwind CSS CDN agar preview langsung tampil sempurna -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
     
+    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="preconnect" href="https://alankoesumah.github.io">
-<link rel="preconnect" href="https://laporansarpras.vercel.app">
-<link rel="preconnect" href="https://docs.google.com">
-<link rel="preconnect" href="https://drive.google.com">
-<link rel="preconnect" href="https://script.google.com">
-<link rel="preconnect" href="https://i.imgur.com">
+    <link rel="preconnect" href="https://laporansarpras.vercel.app">
+    <link rel="preconnect" href="https://docs.google.com">
+    <link rel="preconnect" href="https://drive.google.com">
+    <link rel="preconnect" href="https://script.google.com">
+    <link rel="preconnect" href="https://i.imgur.com">
     <style>
         body { 
             font-family: 'Inter', sans-serif; 
             -webkit-tap-highlight-color: transparent; 
             transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
         }
         .menu-card { 
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
@@ -46,237 +54,276 @@
         .theme-toggle-thumb {
             transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
+
+        /* Nuansa Natal: Animasi Salju */
+        #snow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+        }
+        .snowflake {
+            position: absolute;
+            top: -15px;
+            color: #93c5fd;
+            opacity: 0.7;
+            user-select: none;
+            animation: fall linear infinite;
+        }
+        .dark .snowflake {
+            color: #ffffff;
+            opacity: 0.55;
+        }
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) translateX(0) rotate(0deg);
+            }
+            100% {
+                transform: translateY(105vh) translateX(25px) rotate(360deg);
+            }
+        }
+        /* Garis dekorasi Natal di header */
+        .christmas-stripe {
+            height: 4px;
+            background: repeating-linear-gradient(
+                45deg,
+                #b91c1c,
+                #b91c1c 12px,
+                #f8fafc 12px,
+                #f8fafc 20px,
+                #15803d 20px,
+                #15803d 32px,
+                #f59e0b 32px,
+                #f59e0b 38px
+            );
+        }
     </style>
 </head>
-<body class="bg-slate-50 dark:bg-black min-h-screen text-slate-800 dark:text-slate-100">
+<body class="bg-red-50/30 dark:bg-[#071510] min-h-screen text-slate-800 dark:text-slate-100 relative">
 
-    <header class="sticky top-0 z-10 bg-white/80 dark:bg-black/90 backdrop-blur-md border-b border-slate-100 dark:border-slate-800 shadow-sm">
+    <!-- Efek Salju Turun -->
+    <div id="snow-container" aria-hidden="true"></div>
+
+    <header class="sticky top-0 z-20 bg-white/90 dark:bg-[#0a1f18]/90 backdrop-blur-md border-b border-red-100 dark:border-emerald-900 shadow-sm">
+        <div class="christmas-stripe w-full"></div>
         <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
             <div class="flex items-center gap-3">
-                <img src="https://i.imgur.com/owOtwJ8.png" alt="Logo SDNP Tunas Global" class="h-10 w-auto object-contain">
+                <img src="https://i.imgur.com/owOtwJ8.png" alt="Logo SDNP Tunas Global" class="h-10 w-auto object-contain" onerror="this.src='https://placehold.co/80x80/b91c1c/ffffff?text=TG'">
                 <div>
-                    <h1 class="text-xl font-bold text-purple-900 dark:text-purple-200 tracking-tight">LINK INTERNAL</h1>
-                    <p class="text-sm text-purple-700 dark:text-purple-300 font-medium">SDNP Tunas Global</p>
-                    <p class="text-sm text-purple-700 dark:text-purple-300 font-medium">ver 2.0</p>
+                    <h1 class="text-xl font-bold text-red-700 dark:text-red-400 tracking-tight flex items-center gap-1.5">
+                        LINK INTERNAL <span class="text-base" aria-hidden="true">🎄</span>
+                    </h1>
+                    <p class="text-sm text-emerald-700 dark:text-emerald-400 font-medium">SDNP Tunas Global</p>
+                    <p class="text-sm text-amber-600 dark:text-amber-400 font-medium">ver 2.0 • Edisi Natal</p>
                 </div>
             </div>
 
-            <button id="theme-toggle" aria-label="Ganti tema" class="theme-toggle-track relative flex items-center w-16 h-9 rounded-full bg-slate-200 dark:bg-slate-700 px-1 shadow-inner">
-                <span class="theme-toggle-thumb absolute left-1 top-1 w-7 h-7 rounded-full bg-white dark:bg-black shadow-md flex items-center justify-center dark:translate-x-7">
-                    <i data-lucide="sun" id="icon-sun" class="w-4 h-4 text-orange-400 dark:hidden"></i>
-                    <i data-lucide="moon" id="icon-moon" class="w-4 h-4 text-purple-300 hidden dark:block"></i>
+            <button id="theme-toggle" aria-label="Ganti tema" class="theme-toggle-track relative flex items-center w-16 h-9 rounded-full bg-red-100 dark:bg-emerald-900 px-1 shadow-inner border border-red-200 dark:border-emerald-700">
+                <span class="theme-toggle-thumb absolute left-1 top-1 w-7 h-7 rounded-full bg-white dark:bg-[#071510] shadow-md flex items-center justify-center dark:translate-x-7">
+                    <i data-lucide="sun" id="icon-sun" class="w-4 h-4 text-amber-500 dark:hidden"></i>
+                    <i data-lucide="moon" id="icon-moon" class="w-4 h-4 text-amber-300 hidden dark:block"></i>
                 </span>
             </button>
         </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-6 py-8">
+    <main class="max-w-6xl mx-auto px-6 py-8 relative z-10">
         
         <div class="mb-10 flex flex-col md:flex-row items-center justify-between gap-8">
             <!-- Left: Text content -->
-            <div class="w-full md:w-1/3 text-center md:text-left">
-                <h2 class="text-2xl font-bold mb-4 text-slate-800 dark:text-slate-100">Hai, Guru Hebat!</h2>
-                <p id="daily-quote" class="text-slate-600 dark:text-slate-400 mb-6 italic">Memuat kutipan hari ini...</p>
+            <div class="w-full md:w-1/2 text-center md:text-left">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-100/80 dark:bg-red-900/40 text-red-700 dark:text-red-300 text-xs font-semibold mb-3 border border-red-200/70 dark:border-red-800">
+                    <span>❄️</span> Selamat Menyambut Natal & Tahun Baru <span>🎁</span>
+                </div>
+                <h2 class="text-2xl font-bold mb-4 text-emerald-900 dark:text-emerald-100">Hai, Guru Hebat!</h2>
+                <p id="daily-quote" class="text-slate-600 dark:text-emerald-200/80 mb-6 italic">Memuat kutipan hari ini...</p>
                
                 <div class="flex flex-col md:flex-row gap-3">
-    <!-- Tombol Quintal -->
-    <a href="https://tuglo.quintal.id" target="_blank" class="inline-flex items-center justify-center gap-2 bg-[#0d69b3] hover:bg-[#0b5898] border border-[#0d69b3] text-white px-8 py-3 rounded-2xl font-bold tracking-wide transition-all duration-200 hover:scale-[1.03] shadow-md hover:shadow-lg w-full sm:w-auto">
-        <span>Quintal</span>
-        <i data-lucide="external-link" class="w-4 h-4"></i>
-    </a>
-    
-    <!-- Tombol Absen Baru (Warna Ungu) -->
-    <a href="https://faceattandancetuglo.tiiny.site" target="_blank" style="background-color: #4a0f80; border-color: #9333ea;" class="inline-flex items-center justify-center gap-2 hover:opacity-90 text-white px-8 py-3 rounded-2xl font-bold tracking-wide transition-all duration-200 hover:scale-[1.03] shadow-md hover:shadow-lg w-full sm:w-auto">
-    <span>Absen</span>
-    <i data-lucide="calendar-checkghtly-smiling" class="w-4 h-4"></i>
-</a>
-
-                    <!-- Tombol pengawas (Warna kuning) -->
-    <!--<a href="https://alankoesumah.github.io/jadwal_sas1_2026/" target="_blank" style="background-color: #FBBF24; border-color: #9333ea;" class="inline-flex items-center justify-center gap-2 hover:opacity-90 text-white px-8 py-3 rounded-2xl font-bold tracking-wide transition-all duration-200 hover:scale-[1.03] shadow-md hover:shadow-lg w-full sm:w-auto">
-    <span>Jadwal Pengawas SAS</span>
-    <i data-lucide="calendar-check" class="w-4 h-4"></i>
-</a>-->
+                    <!-- Tombol Quintal (Merah Natal) -->
+                    <a href="https://tuglo.quintal.id" target="_blank" class="inline-flex items-center justify-center gap-2 bg-red-700 hover:bg-red-800 border border-red-600 text-white px-8 py-3 rounded-2xl font-bold tracking-wide transition-all duration-200 hover:scale-[1.03] shadow-md hover:shadow-lg w-full sm:w-auto">
+                        <span>Quintal</span>
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
                     
-</div>
-                
-                
-                 
+                    <!-- Tombol Absen Baru (Hijau Pinus Natal) -->
+                    <a href="https://faceattandancetuglo.tiiny.site" target="_blank" style="background-color: #166534; border-color: #22c55e;" class="inline-flex items-center justify-center gap-2 hover:opacity-90 border text-white px-8 py-3 rounded-2xl font-bold tracking-wide transition-all duration-200 hover:scale-[1.03] shadow-md hover:shadow-lg w-full sm:w-auto">
+                        <span>Absen</span>
+                        <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                    </a>
+                </div>
             </div>
-            
-            <!-- Right: Image (resized, no shadow, no border) -->
-            
         </div>
 
         <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3">
             
-            <a href="https://drive.google.com/drive/folders/1C4hCnN3KetUEswbyc9EAKtXsAEwN2IuQ?usp=sharing" target="_blank" class="menu-card bg-orange-50/20 dark:bg-black border border-orange-100/40 dark:border-slate-800 rounded-2xl p-2 shadow-[0_4px_12px_rgba(249,115,22,0.03)] hover:border-orange-200/60 dark:hover:border-slate-700 hover:shadow-[0_12px_24px_rgba(249,115,22,0.08)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
-                <i data-lucide="folder-open" class="w-12 h-12 mb-1 text-blue-500"></i>
-                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 leading-tight">Administrasi</span>
+            <a href="https://drive.google.com/drive/folders/1C4hCnN3KetUEswbyc9EAKtXsAEwN2IuQ?usp=sharing" target="_blank" class="menu-card bg-white/90 dark:bg-[#0d241c] border border-red-100/80 dark:border-emerald-900 rounded-2xl p-2 shadow-[0_4px_12px_rgba(185,28,28,0.06)] hover:border-red-300 dark:hover:border-amber-500/60 hover:shadow-[0_12px_24px_rgba(185,28,28,0.12)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
+                <i data-lucide="folder-open" class="w-12 h-12 mb-1 text-red-600 dark:text-red-400"></i>
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight">Administrasi</span>
             </a>
 
-            <a href="https://drive.google.com/drive/folders/17l7DYp1LtqbdtKH1H69i4_Vwhvs6AnoL?usp=drive_link" target="_blank" class="menu-card bg-orange-50/20 dark:bg-black border border-orange-100/40 dark:border-slate-800 rounded-2xl p-2 shadow-[0_4px_12px_rgba(249,115,22,0.03)] hover:border-orange-200/60 dark:hover:border-slate-700 hover:shadow-[0_12px_24px_rgba(249,115,22,0.08)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
-                <i data-lucide="camera" class="w-12 h-12 mb-1 text-emerald-500"></i>
-                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 leading-tight">Foto Kegiatan</span>
+            <a href="https://drive.google.com/drive/folders/17l7DYp1LtqbdtKH1H69i4_Vwhvs6AnoL?usp=drive_link" target="_blank" class="menu-card bg-white/90 dark:bg-[#0d241c] border border-emerald-100/80 dark:border-emerald-900 rounded-2xl p-2 shadow-[0_4px_12px_rgba(22,101,52,0.06)] hover:border-emerald-300 dark:hover:border-amber-500/60 hover:shadow-[0_12px_24px_rgba(22,101,52,0.12)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
+                <i data-lucide="camera" class="w-12 h-12 mb-1 text-emerald-600 dark:text-emerald-400"></i>
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight">Foto Kegiatan</span>
             </a>
 
-            <a href="https://alankoesumah.github.io/Rekap_Nilai/" target="_blank" class="menu-card bg-orange-50/20 dark:bg-black border border-orange-100/40 dark:border-slate-800 rounded-2xl p-2 shadow-[0_4px_12px_rgba(249,115,22,0.03)] hover:border-orange-200/60 dark:hover:border-slate-700 hover:shadow-[0_12px_24px_rgba(249,115,22,0.08)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
-                <i data-lucide="tally-5" class="w-12 h-12 mb-1 text-violet-500"></i>
-                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 leading-tight">Rekap Nilai</span>
+            <a href="https://alankoesumah.github.io/Rekap_Nilai/" target="_blank" class="menu-card bg-white/90 dark:bg-[#0d241c] border border-red-100/80 dark:border-emerald-900 rounded-2xl p-2 shadow-[0_4px_12px_rgba(185,28,28,0.06)] hover:border-red-300 dark:hover:border-amber-500/60 hover:shadow-[0_12px_24px_rgba(185,28,28,0.12)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
+                <i data-lucide="tally-5" class="w-12 h-12 mb-1 text-amber-500"></i>
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight">Rekap Nilai</span>
             </a>
             
-            <a href="https://alankoesumah.github.io/Sistem-Piket/" target="_blank" class="menu-card bg-orange-50/20 dark:bg-black border border-orange-100/40 dark:border-slate-800 rounded-2xl p-2 shadow-[0_4px_12px_rgba(249,115,22,0.03)] hover:border-orange-200/60 dark:hover:border-slate-700 hover:shadow-[0_12px_24px_rgba(249,115,22,0.08)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
-                <i data-lucide="person-standing" class="w-12 h-12 mb-1 text-orange-500"></i>
-                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 leading-tight">Piket Guru</span>
+            <a href="https://alankoesumah.github.io/Sistem-Piket/" target="_blank" class="menu-card bg-white/90 dark:bg-[#0d241c] border border-emerald-100/80 dark:border-emerald-900 rounded-2xl p-2 shadow-[0_4px_12px_rgba(22,101,52,0.06)] hover:border-emerald-300 dark:hover:border-amber-500/60 hover:shadow-[0_12px_24px_rgba(22,101,52,0.12)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
+                <i data-lucide="person-standing" class="w-12 h-12 mb-1 text-red-500"></i>
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight">Piket Guru</span>
             </a>
             
-            <a href="https://laporansarpras.vercel.app/" target="_blank" class="menu-card bg-orange-50/20 dark:bg-black border border-orange-100/40 dark:border-slate-800 rounded-2xl p-2 shadow-[0_4px_12px_rgba(249,115,22,0.03)] hover:border-orange-200/60 dark:hover:border-slate-700 hover:shadow-[0_12px_24px_rgba(249,115,22,0.08)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
-                <i data-lucide="hard-hat" class="w-12 h-12 mb-1 text-amber-500"></i>
-                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 leading-tight">Laporan Sarpras</span>
+            <a href="https://laporansarpras.vercel.app/" target="_blank" class="menu-card bg-white/90 dark:bg-[#0d241c] border border-red-100/80 dark:border-emerald-900 rounded-2xl p-2 shadow-[0_4px_12px_rgba(185,28,28,0.06)] hover:border-red-300 dark:hover:border-amber-500/60 hover:shadow-[0_12px_24px_rgba(185,28,28,0.12)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
+                <i data-lucide="hard-hat" class="w-12 h-12 mb-1 text-amber-600 dark:text-amber-400"></i>
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight">Laporan Sarpras</span>
             </a>
 
-            <a href="https://alankoesumah.github.io/Daftar_Bacaan_Siswa/#" target="_blank" class="menu-card bg-orange-50/20 dark:bg-black border border-orange-100/40 dark:border-slate-800 rounded-2xl p-2 shadow-[0_4px_12px_rgba(249,115,22,0.03)] hover:border-orange-200/60 dark:hover:border-slate-700 hover:shadow-[0_12px_24px_rgba(249,115,22,0.08)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
-                <i data-lucide="book-open" class="w-12 h-12 mb-1 text-violet-600"></i>
-                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 leading-tight">Daftar Membaca Buku</span>
+            <a href="https://alankoesumah.github.io/Daftar_Bacaan_Siswa/#" target="_blank" class="menu-card bg-white/90 dark:bg-[#0d241c] border border-emerald-100/80 dark:border-emerald-900 rounded-2xl p-2 shadow-[0_4px_12px_rgba(22,101,52,0.06)] hover:border-emerald-300 dark:hover:border-amber-500/60 hover:shadow-[0_12px_24px_rgba(22,101,52,0.12)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
+                <i data-lucide="book-open" class="w-12 h-12 mb-1 text-emerald-700 dark:text-emerald-400"></i>
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight">Daftar Membaca Buku</span>
             </a>
 
-             <a href="https://alankoesumah.github.io/digipena/" target="_blank" class="menu-card bg-orange-50/20 dark:bg-black border border-orange-100/40 dark:border-slate-800 rounded-2xl p-2 shadow-[0_4px_12px_rgba(249,115,22,0.03)] hover:border-orange-200/60 dark:hover:border-slate-700 hover:shadow-[0_12px_24px_rgba(249,115,22,0.08)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
-                <i data-lucide="pen-tool" class="w-12 h-12 mb-1 text-pink-500"></i>
-                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 leading-tight">Digipena</span>
+            <a href="https://alankoesumah.github.io/digipena/" target="_blank" class="menu-card bg-white/90 dark:bg-[#0d241c] border border-red-100/80 dark:border-emerald-900 rounded-2xl p-2 shadow-[0_4px_12px_rgba(185,28,28,0.06)] hover:border-red-300 dark:hover:border-amber-500/60 hover:shadow-[0_12px_24px_rgba(185,28,28,0.12)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
+                <i data-lucide="pen-tool" class="w-12 h-12 mb-1 text-rose-600 dark:text-rose-400"></i>
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight">Digipena</span>
             </a>
 
-            <a href="https://jurnalperistiwa.netlify.app/" target="_blank" class="menu-card bg-orange-50/20 dark:bg-black border border-orange-100/40 dark:border-slate-800 rounded-2xl p-2 shadow-[0_4px_12px_rgba(249,115,22,0.03)] hover:border-orange-200/60 dark:hover:border-slate-700 hover:shadow-[0_12px_24px_rgba(249,115,22,0.08)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
-                <i data-lucide="notebook-pen" class="w-12 h-12 mb-1 text-emerald-500"></i>
-                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 leading-tight">Jurnal Peristiwa</span>
+            <a href="https://jurnalperistiwa.netlify.app/" target="_blank" class="menu-card bg-white/90 dark:bg-[#0d241c] border border-emerald-100/80 dark:border-emerald-900 rounded-2xl p-2 shadow-[0_4px_12px_rgba(22,101,52,0.06)] hover:border-emerald-300 dark:hover:border-amber-500/60 hover:shadow-[0_12px_24px_rgba(22,101,52,0.12)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
+                <i data-lucide="notebook-pen" class="w-12 h-12 mb-1 text-emerald-600 dark:text-emerald-400"></i>
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight">Jurnal Peristiwa</span>
             </a>
 
-            <a href="https://alankoesumah.github.io/katalogmediaajar/" target="_blank" class="menu-card bg-orange-50/20 dark:bg-black border border-orange-100/40 dark:border-slate-800 rounded-2xl p-2 shadow-[0_4px_12px_rgba(249,115,22,0.03)] hover:border-orange-200/60 dark:hover:border-slate-700 hover:shadow-[0_12px_24px_rgba(249,115,22,0.08)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
-                <i data-lucide="cone" class="w-12 h-12 mb-1 text-yellow-500"></i>
-                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 leading-tight">Katalog Media Ajar</span>
+            <a href="https://alankoesumah.github.io/katalogmediaajar/" target="_blank" class="menu-card bg-white/90 dark:bg-[#0d241c] border border-red-100/80 dark:border-emerald-900 rounded-2xl p-2 shadow-[0_4px_12px_rgba(185,28,28,0.06)] hover:border-red-300 dark:hover:border-amber-500/60 hover:shadow-[0_12px_24px_rgba(185,28,28,0.12)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
+                <i data-lucide="cone" class="w-12 h-12 mb-1 text-amber-500"></i>
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight">Katalog Media Ajar</span>
             </a>
             
-             <a href="https://alankoesumah.github.io/EduGram/" target="_blank" class="menu-card bg-orange-50/20 dark:bg-black border border-orange-100/40 dark:border-slate-800 rounded-2xl p-2 shadow-[0_4px_12px_rgba(249,115,22,0.03)] hover:border-orange-200/60 dark:hover:border-slate-700 hover:shadow-[0_12px_24px_rgba(249,115,22,0.08)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
-                <i data-lucide="graduation-cap" class="w-12 h-12 mb-1 text-violet-600"></i>
-                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 leading-tight">EduGram</span>
+            <a href="https://alankoesumah.github.io/EduGram/" target="_blank" class="menu-card bg-white/90 dark:bg-[#0d241c] border border-emerald-100/80 dark:border-emerald-900 rounded-2xl p-2 shadow-[0_4px_12px_rgba(22,101,52,0.06)] hover:border-emerald-300 dark:hover:border-amber-500/60 hover:shadow-[0_12px_24px_rgba(22,101,52,0.12)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
+                <i data-lucide="graduation-cap" class="w-12 h-12 mb-1 text-red-700 dark:text-red-400"></i>
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight">EduGram</span>
             </a>
 
-            <a href=" https://drive.google.com/drive/folders/1p0R1Qnwnyj_qvCOMN7t7TTA5bTXrzLme?usp=sharing" target="_blank" class="menu-card bg-orange-50/20 dark:bg-black border border-orange-100/40 dark:border-slate-800 rounded-2xl p-2 shadow-[0_4px_12px_rgba(249,115,22,0.03)] hover:border-orange-200/60 dark:hover:border-slate-700 hover:shadow-[0_12px_24px_rgba(249,115,22,0.08)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
-                <i data-lucide="star" class="w-12 h-12 mb-1 text-yellow-600"></i>
-                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 leading-tight">Keagamaan</span>
+            <a href=" https://drive.google.com/drive/folders/1p0R1Qnwnyj_qvCOMN7t7TTA5bTXrzLme?usp=sharing" target="_blank" class="menu-card bg-white/90 dark:bg-[#0d241c] border border-red-100/80 dark:border-emerald-900 rounded-2xl p-2 shadow-[0_4px_12px_rgba(185,28,28,0.06)] hover:border-red-300 dark:hover:border-amber-500/60 hover:shadow-[0_12px_24px_rgba(185,28,28,0.12)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
+                <i data-lucide="star" class="w-12 h-12 mb-1 text-yellow-500"></i>
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight">Keagamaan</span>
             </a>
             
-               <a href="https://drive.google.com/drive/folders/1fryaX0VaqxJ5FgUkr8jWCTldxEBzKK24?usp=drive_link" target="_blank" class="menu-card bg-orange-50/20 dark:bg-black border border-orange-100/40 dark:border-slate-800 rounded-2xl p-2 shadow-[0_4px_12px_rgba(249,115,22,0.03)] hover:border-orange-200/60 dark:hover:border-slate-700 hover:shadow-[0_12px_24px_rgba(249,115,22,0.08)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
-                <i data-lucide="notebook-text" class="w-12 h-12 mb-1 text-pink-600"></i>
-                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 leading-tight">Proposal & Laporan</span>
+            <a href="https://drive.google.com/drive/folders/1fryaX0VaqxJ5FgUkr8jWCTldxEBzKK24?usp=drive_link" target="_blank" class="menu-card bg-white/90 dark:bg-[#0d241c] border border-emerald-100/80 dark:border-emerald-900 rounded-2xl p-2 shadow-[0_4px_12px_rgba(22,101,52,0.06)] hover:border-emerald-300 dark:hover:border-amber-500/60 hover:shadow-[0_12px_24px_rgba(22,101,52,0.12)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
+                <i data-lucide="notebook-text" class="w-12 h-12 mb-1 text-rose-600 dark:text-rose-400"></i>
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight">Proposal & Laporan</span>
             </a>
 
-             <a href="https://docs.google.com/spreadsheets/d/17lzijtn_AxIdcAquQz-7FYOhJVAx_BOg/edit?usp=drive_link&ouid=113215163482902713136&rtpof=true&sd=true" target="_blank" class="menu-card bg-orange-50/20 dark:bg-black border border-orange-100/40 dark:border-slate-800 rounded-2xl p-2 shadow-[0_4px_12px_rgba(249,115,22,0.03)] hover:border-orange-200/60 dark:hover:border-slate-700 hover:shadow-[0_12px_24px_rgba(249,115,22,0.08)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
-                <i data-lucide="plane" class="w-12 h-12 mb-1 text-emerald-700"></i>
-                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 leading-tight">Tabungan Gathering</span>
+            <a href="https://docs.google.com/spreadsheets/d/17lzijtn_AxIdcAquQz-7FYOhJVAx_BOg/edit?usp=drive_link&ouid=113215163482902713136&rtpof=true&sd=true" target="_blank" class="menu-card bg-white/90 dark:bg-[#0d241c] border border-red-100/80 dark:border-emerald-900 rounded-2xl p-2 shadow-[0_4px_12px_rgba(185,28,28,0.06)] hover:border-red-300 dark:hover:border-amber-500/60 hover:shadow-[0_12px_24px_rgba(185,28,28,0.12)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
+                <i data-lucide="plane" class="w-12 h-12 mb-1 text-emerald-700 dark:text-emerald-400"></i>
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight">Tabungan Gathering</span>
             </a>
-
            
-            <a href="https://linktr.ee/TugloCinema" target="_blank" class="menu-card bg-orange-50/20 dark:bg-black border border-orange-100/40 dark:border-slate-800 rounded-2xl p-2 shadow-[0_4px_12px_rgba(249,115,22,0.03)] hover:border-orange-200/60 dark:hover:border-slate-700 hover:shadow-[0_12px_24px_rgba(249,115,22,0.08)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
-                <i data-lucide="film" class="w-12 h-12 mb-1 text-red-500"></i>
-                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 leading-tight">Booking Cinema</span>
+            <a href="https://linktr.ee/TugloCinema" target="_blank" class="menu-card bg-white/90 dark:bg-[#0d241c] border border-emerald-100/80 dark:border-emerald-900 rounded-2xl p-2 shadow-[0_4px_12px_rgba(22,101,52,0.06)] hover:border-emerald-300 dark:hover:border-amber-500/60 hover:shadow-[0_12px_24px_rgba(22,101,52,0.12)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
+                <i data-lucide="film" class="w-12 h-12 mb-1 text-red-600 dark:text-red-400"></i>
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight">Booking Cinema</span>
             </a>
 
-            <a href="https://tuglolibrary.taplink.site/" target="_blank" class="menu-card bg-orange-50/20 dark:bg-black border border-orange-100/40 dark:border-slate-800 rounded-2xl p-2 shadow-[0_4px_12px_rgba(249,115,22,0.03)] hover:border-orange-200/60 dark:hover:border-slate-700 hover:shadow-[0_12px_24px_rgba(249,115,22,0.08)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
-                <i data-lucide="users" class="w-12 h-12 mb-1 text-indigo-500"></i>
-                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 leading-tight">Kunjungan Perpus</span>
+            <a href="https://tuglolibrary.taplink.site/" target="_blank" class="menu-card bg-white/90 dark:bg-[#0d241c] border border-red-100/80 dark:border-emerald-900 rounded-2xl p-2 shadow-[0_4px_12px_rgba(185,28,28,0.06)] hover:border-red-300 dark:hover:border-amber-500/60 hover:shadow-[0_12px_24px_rgba(185,28,28,0.12)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
+                <i data-lucide="users" class="w-12 h-12 mb-1 text-emerald-600 dark:text-emerald-400"></i>
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight">Kunjungan Perpus</span>
             </a>
 
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdAe3bGL0RQNQgwIc51zhQCtUA4jEkGd45VwSEGQTN8pk53Dw/viewform" target="_blank" class="menu-card bg-orange-50/20 dark:bg-black border border-orange-100/40 dark:border-slate-800 rounded-2xl p-2 shadow-[0_4px_12px_rgba(249,115,22,0.03)] hover:border-orange-200/60 dark:hover:border-slate-700 hover:shadow-[0_12px_24px_rgba(249,115,22,0.08)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
-                <i data-lucide="volume-2" class="w-12 h-12 mb-1 text-pink-500"></i>
-                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 leading-tight">Peminjaman Sound</span>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdAe3bGL0RQNQgwIc51zhQCtUA4jEkGd45VwSEGQTN8pk53Dw/viewform" target="_blank" class="menu-card bg-white/90 dark:bg-[#0d241c] border border-emerald-100/80 dark:border-emerald-900 rounded-2xl p-2 shadow-[0_4px_12px_rgba(22,101,52,0.06)] hover:border-emerald-300 dark:hover:border-amber-500/60 hover:shadow-[0_12px_24px_rgba(22,101,52,0.12)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
+                <i data-lucide="volume-2" class="w-12 h-12 mb-1 text-red-500"></i>
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight">Peminjaman Sound</span>
             </a>
 
-            <a href="https://alankoesumah.github.io/prestasi_siswa/" target="_blank" class="menu-card bg-orange-50/20 dark:bg-black border border-orange-100/40 dark:border-slate-800 rounded-2xl p-2 shadow-[0_4px_12px_rgba(249,115,22,0.03)] hover:border-orange-200/60 dark:hover:border-slate-700 hover:shadow-[0_12px_24px_rgba(249,115,22,0.08)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
-                <i data-lucide="trophy" class="w-12 h-12 mb-1 text-emerald-500"></i>
-                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 leading-tight">Prestasi Siswa</span>
+            <a href="https://alankoesumah.github.io/prestasi_siswa/" target="_blank" class="menu-card bg-white/90 dark:bg-[#0d241c] border border-red-100/80 dark:border-emerald-900 rounded-2xl p-2 shadow-[0_4px_12px_rgba(185,28,28,0.06)] hover:border-red-300 dark:hover:border-amber-500/60 hover:shadow-[0_12px_24px_rgba(185,28,28,0.12)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
+                <i data-lucide="trophy" class="w-12 h-12 mb-1 text-amber-500"></i>
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight">Prestasi Siswa</span>
             </a>
 
-            <a href="https://alankoesumah.github.io/datasiswa/" target="_blank" class="menu-card bg-orange-50/20 dark:bg-black border border-orange-100/40 dark:border-slate-800 rounded-2xl p-2 shadow-[0_4px_12px_rgba(249,115,22,0.03)] hover:border-orange-200/60 dark:hover:border-slate-700 hover:shadow-[0_12px_24px_rgba(249,115,22,0.08)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
-                <i data-lucide="user-round-search" class="w-12 h-12 mb-1 text-purple-500"></i>
-                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 leading-tight">Pusat Data Siswa</span>
+            <a href="https://alankoesumah.github.io/datasiswa/" target="_blank" class="menu-card bg-white/90 dark:bg-[#0d241c] border border-emerald-100/80 dark:border-emerald-900 rounded-2xl p-2 shadow-[0_4px_12px_rgba(22,101,52,0.06)] hover:border-emerald-300 dark:hover:border-amber-500/60 hover:shadow-[0_12px_24px_rgba(22,101,52,0.12)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
+                <i data-lucide="user-round-search" class="w-12 h-12 mb-1 text-emerald-700 dark:text-emerald-400"></i>
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight">Pusat Data Siswa</span>
             </a>
             
-            <a href="https://alankoesumah.github.io/prestasi_siswa/" target="_blank" class="menu-card bg-orange-50/20 dark:bg-black border border-orange-100/40 dark:border-slate-800 rounded-2xl p-2 shadow-[0_4px_12px_rgba(249,115,22,0.03)] hover:border-orange-200/60 dark:hover:border-slate-700 hover:shadow-[0_12px_24px_rgba(249,115,22,0.08)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
-                <i data-lucide="package" class="w-12 h-12 mb-1 text-amber-600"></i>
-                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 leading-tight">Isi Gudang</span>
+            <a href="https://alankoesumah.github.io/prestasi_siswa/" target="_blank" class="menu-card bg-white/90 dark:bg-[#0d241c] border border-red-100/80 dark:border-emerald-900 rounded-2xl p-2 shadow-[0_4px_12px_rgba(185,28,28,0.06)] hover:border-red-300 dark:hover:border-amber-500/60 hover:shadow-[0_12px_24px_rgba(185,28,28,0.12)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
+                <i data-lucide="package" class="w-12 h-12 mb-1 text-amber-600 dark:text-amber-400"></i>
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight">Isi Gudang</span>
             </a>
 
-             <a href="https://alankoesumah.github.io/struktural/" target="_blank" class="menu-card bg-orange-50/20 dark:bg-black border border-orange-100/40 dark:border-slate-800 rounded-2xl p-2 shadow-[0_4px_12px_rgba(249,115,22,0.03)] hover:border-orange-200/60 dark:hover:border-slate-700 hover:shadow-[0_12px_24px_rgba(249,115,22,0.08)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
-                <i data-lucide="chess-pawn" class="w-12 h-12 mb-1 text-red-500"></i>
-                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 leading-tight">Struktural</span>
+            <a href="https://alankoesumah.github.io/struktural/" target="_blank" class="menu-card bg-white/90 dark:bg-[#0d241c] border border-emerald-100/80 dark:border-emerald-900 rounded-2xl p-2 shadow-[0_4px_12px_rgba(22,101,52,0.06)] hover:border-emerald-300 dark:hover:border-amber-500/60 hover:shadow-[0_12px_24px_rgba(22,101,52,0.12)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
+                <i data-lucide="chess-pawn" class="w-12 h-12 mb-1 text-red-600 dark:text-red-400"></i>
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight">Struktural</span>
             </a>
 
-             <a href="https://alankoesumah.github.io/Riwayat-Inventaris/" target="_blank" class="menu-card bg-orange-50/20 dark:bg-black border border-orange-100/40 dark:border-slate-800 rounded-2xl p-2 shadow-[0_4px_12px_rgba(249,115,22,0.03)] hover:border-orange-200/60 dark:hover:border-slate-700 hover:shadow-[0_12px_24px_rgba(249,115,22,0.08)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
-                <i data-lucide="baggage-claim" class="w-12 h-12 mb-1 text-blue-400"></i>
-                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 leading-tight">Inventaris Sarpras</span>
+            <a href="https://alankoesumah.github.io/Riwayat-Inventaris/" target="_blank" class="menu-card bg-white/90 dark:bg-[#0d241c] border border-red-100/80 dark:border-emerald-900 rounded-2xl p-2 shadow-[0_4px_12px_rgba(185,28,28,0.06)] hover:border-red-300 dark:hover:border-amber-500/60 hover:shadow-[0_12px_24px_rgba(185,28,28,0.12)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
+                <i data-lucide="baggage-claim" class="w-12 h-12 mb-1 text-emerald-600 dark:text-emerald-400"></i>
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight">Inventaris Sarpras</span>
             </a>
             
-            <a href="#" data-href="https://www.appsheet.com/start/7e9abd6b-ce3b-4d54-93d3-458288bf9665" id="menu-habis-pakai" class="menu-card bg-orange-50/20 dark:bg-black border border-orange-100/40 dark:border-slate-800 rounded-2xl p-2 shadow-[0_4px_12px_rgba(249,115,22,0.03)] hover:border-orange-200/60 dark:hover:border-slate-700 hover:shadow-[0_12px_24px_rgba(249,115,22,0.08)] flex flex-col items-center justify-center text-center aspect-square cursor-pointer transition-transform duration-200 hover:scale-105">
-                <i data-lucide="archive" class="w-12 h-12 mb-1 text-orange-600"></i>
-                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 leading-tight">Data Barang Habis Pakai</span>
+            <a href="#" data-href="https://www.appsheet.com/start/7e9abd6b-ce3b-4d54-93d3-458288bf9665" id="menu-habis-pakai" class="menu-card bg-white/90 dark:bg-[#0d241c] border border-emerald-100/80 dark:border-emerald-900 rounded-2xl p-2 shadow-[0_4px_12px_rgba(22,101,52,0.06)] hover:border-emerald-300 dark:hover:border-amber-500/60 hover:shadow-[0_12px_24px_rgba(22,101,52,0.12)] flex flex-col items-center justify-center text-center aspect-square cursor-pointer transition-transform duration-200 hover:scale-105">
+                <i data-lucide="archive" class="w-12 h-12 mb-1 text-red-700 dark:text-red-400"></i>
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight">Data Barang Habis Pakai</span>
             </a>
 
-            <a href="#" data-href="https://tesssdddd.my.canva.site/comingsoon" id="menu-bos" class="menu-card bg-orange-50/20 dark:bg-black border border-orange-100/40 dark:border-slate-800 rounded-2xl p-2 shadow-[0_4px_12px_rgba(249,115,22,0.03)] hover:border-orange-200/60 dark:hover:border-slate-700 hover:shadow-[0_12px_24px_rgba(249,115,22,0.08)] flex flex-col items-center justify-center text-center aspect-square cursor-pointer transition-transform duration-200 hover:scale-105">
-                <i data-lucide="database" class="w-12 h-12 mb-1 text-yellow-500"></i>
-                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 leading-tight">Data Barang BOS</span>
+            <a href="#" data-href="https://tesssdddd.my.canva.site/comingsoon" id="menu-bos" class="menu-card bg-white/90 dark:bg-[#0d241c] border border-red-100/80 dark:border-emerald-900 rounded-2xl p-2 shadow-[0_4px_12px_rgba(185,28,28,0.06)] hover:border-red-300 dark:hover:border-amber-500/60 hover:shadow-[0_12px_24px_rgba(185,28,28,0.12)] flex flex-col items-center justify-center text-center aspect-square cursor-pointer transition-transform duration-200 hover:scale-105">
+                <i data-lucide="database" class="w-12 h-12 mb-1 text-amber-500"></i>
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight">Data Barang BOS</span>
             </a>
-
-            <!--<a href="https://tesssdddd.my.canva.site/comingsoon" target="_blank" class="menu-card bg-orange-50/20 dark:bg-black border border-orange-100/40 dark:border-slate-800 rounded-2xl p-2 shadow-[0_4px_12px_rgba(249,115,22,0.03)] hover:border-orange-200/60 dark:hover:border-slate-700 hover:shadow-[0_12px_24px_rgba(249,115,22,0.08)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
-                <i data-lucide="pie-chart" class="w-12 h-12 mb-1 text-amber-500"></i>
-                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 leading-tight">Data IPK</span>
-            </a>-->
             
-            <a href="https://linkinternal2025-2026.taplink.id/" target="_blank" class="menu-card bg-orange-50/20 dark:bg-black border border-orange-100/40 dark:border-slate-800 rounded-2xl p-2 shadow-[0_4px_12px_rgba(249,115,22,0.03)] hover:border-orange-200/60 dark:hover:border-slate-700 hover:shadow-[0_12px_24px_rgba(249,115,22,0.08)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
-                <i data-lucide="link" class="w-12 h-12 mb-1 text-indigo-400"></i>
-                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 leading-tight">Link Tahun Lalu</span>
+            <a href="https://linkinternal2025-2026.taplink.id/" target="_blank" class="menu-card bg-white/90 dark:bg-[#0d241c] border border-emerald-100/80 dark:border-emerald-900 rounded-2xl p-2 shadow-[0_4px_12px_rgba(22,101,52,0.06)] hover:border-emerald-300 dark:hover:border-amber-500/60 hover:shadow-[0_12px_24px_rgba(22,101,52,0.12)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
+                <i data-lucide="link" class="w-12 h-12 mb-1 text-emerald-700 dark:text-emerald-400"></i>
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight">Link Tahun Lalu</span>
             </a>
 
-            <a href="https://taplink.cc/webpembelajaran" target="_blank" class="menu-card bg-orange-50/20 dark:bg-black border border-orange-100/40 dark:border-slate-800 rounded-2xl p-2 shadow-[0_4px_12px_rgba(249,115,22,0.03)] hover:border-orange-200/60 dark:hover:border-slate-700 hover:shadow-[0_12px_24px_rgba(249,115,22,0.08)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
-                <i data-lucide="monitor-play" class="w-12 h-12 mb-1 text-blue-400"></i>
-                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 leading-tight">App Pembelajaran</span>
+            <a href="https://taplink.cc/webpembelajaran" target="_blank" class="menu-card bg-white/90 dark:bg-[#0d241c] border border-red-100/80 dark:border-emerald-900 rounded-2xl p-2 shadow-[0_4px_12px_rgba(185,28,28,0.06)] hover:border-red-300 dark:hover:border-amber-500/60 hover:shadow-[0_12px_24px_rgba(185,28,28,0.12)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
+                <i data-lucide="monitor-play" class="w-12 h-12 mb-1 text-red-600 dark:text-red-400"></i>
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight">App Pembelajaran</span>
             </a>
 
-            <a href="https://tesssdddd.my.canva.site/comingsoon" target="_blank" class="menu-card bg-orange-50/20 dark:bg-black border border-orange-100/40 dark:border-slate-800 rounded-2xl p-2 shadow-[0_4px_12px_rgba(249,115,22,0.03)] hover:border-orange-200/60 dark:hover:border-slate-700 hover:shadow-[0_12px_24px_rgba(249,115,22,0.08)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
-                <i data-lucide="calendar" class="w-12 h-12 mb-1 text-purple-500"></i>
-                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 leading-tight">Kalender Pendidikan</span>
+            <a href="https://tesssdddd.my.canva.site/comingsoon" target="_blank" class="menu-card bg-white/90 dark:bg-[#0d241c] border border-emerald-100/80 dark:border-emerald-900 rounded-2xl p-2 shadow-[0_4px_12px_rgba(22,101,52,0.06)] hover:border-emerald-300 dark:hover:border-amber-500/60 hover:shadow-[0_12px_24px_rgba(22,101,52,0.12)] flex flex-col items-center justify-center text-center aspect-square transition-transform duration-200 hover:scale-105">
+                <i data-lucide="calendar" class="w-12 h-12 mb-1 text-amber-600 dark:text-amber-400"></i>
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight">Kalender Pendidikan</span>
             </a>
         </div>
-         <!-- editan gambar sekolah) -->
-<div class="w-full md:w-1/2 flex justify-center md:justify-end">
-              <img src="https://res.cloudinary.com/zuu5nwf1/image/upload/w_300,f_auto,q_auto/v1785593701/ulbww2e6fwmvbswo2jq6.png" alt="Ilustrasi Sekolah Tunas Global" width="300" height="169" class="w-full max-w-[300px] h-auto rounded-xl" loading="eager" fetchpriority="high">
-            </div>
-          <!-- editan gambar sekolah) -->
-        <div class="mt-12 p-3 bg-slate-100/50 dark:bg-black/70 border border-slate-200/80 dark:border-slate-800 rounded-xl flex flex-col items-center justify-center text-center gap-1 shadow-sm w-full">
-            <i data-lucide="alert-triangle" class="text-slate-500 dark:text-slate-400 w-5 h-5 flex-shrink-0"></i>
+
+        <!-- editan gambar sekolah -->
+        <div class="w-full flex justify-center md:justify-end mt-8">
+            <img src="https://res.cloudinary.com/zuu5nwf1/image/upload/w_300,f_auto,q_auto/v1785593701/ulbww2e6fwmvbswo2jq6.png" alt="Ilustrasi Sekolah Tunas Global" width="300" height="169" class="w-full max-w-[300px] h-auto rounded-xl border border-red-100 dark:border-emerald-900 shadow-sm" loading="eager" fetchpriority="high" onerror="this.src='https://placehold.co/300x169/166534/ffffff?text=SDNP+Tunas+Global'">
+        </div>
+
+        <div class="mt-12 p-3 bg-white/80 dark:bg-[#0a1f18]/80 border border-red-200/80 dark:border-emerald-800 rounded-xl flex flex-col items-center justify-center text-center gap-1 shadow-sm w-full">
+            <i data-lucide="alert-triangle" class="text-red-600 dark:text-amber-400 w-5 h-5 flex-shrink-0"></i>
             <div>
-                <h1 class="font-bold text-slate-700 dark:text-slate-300 text-[12px]">Dilarang Menyebarkan Link/App Ini!</h1>
-                <p class="text-[12px] text-slate-500 dark:text-slate-400">Khusus internal guru SDNP Tunas Global</p>
+                <h1 class="font-bold text-red-800 dark:text-red-300 text-[12px]">Dilarang Menyebarkan Link/App Ini!</h1>
+                <p class="text-[12px] text-emerald-800 dark:text-emerald-300">Khusus internal guru SDNP Tunas Global</p>
             </div>
         </div>
 
     </main>
 
+    <!-- Modal Password -->
     <div id="password-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-        <div id="modal-box" class="bg-white dark:bg-black rounded-2xl p-6 w-full max-w-sm shadow-xl border border-orange-100 dark:border-slate-800">
-            <h3 class="font-bold text-lg mb-2 text-slate-800 dark:text-slate-100 flex items-center gap-2">
-                <i data-lucide="lock" class="w-5 h-5 text-rose-300"></i>
+        <div id="modal-box" class="bg-white dark:bg-[#0a1f18] rounded-2xl p-6 w-full max-w-sm shadow-xl border border-red-200 dark:border-emerald-800">
+            <h3 class="font-bold text-lg mb-2 text-red-700 dark:text-red-400 flex items-center gap-2">
+                <i data-lucide="lock" class="w-5 h-5 text-amber-500"></i>
                 Password Diperlukan
             </h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Silakan masukkan kode internal SDNP Tunas Global.</p>
+            <p class="text-xs text-slate-500 dark:text-emerald-200/70 mb-4">Silakan masukkan kode internal SDNP Tunas Global.</p>
             
-            <input type="password" id="pass" class="w-full p-3 border border-slate-200 dark:border-slate-600 rounded-xl mb-2 focus:ring-2 focus:ring-orange-200 dark:focus:ring-orange-500 focus:border-orange-400 outline-none transition-all text-slate-800 dark:text-slate-100 bg-white dark:bg-black" placeholder="Masukkan password...">
+            <input type="password" id="pass" class="w-full p-3 border border-red-200 dark:border-emerald-700 rounded-xl mb-2 focus:ring-2 focus:ring-red-200 dark:focus:ring-emerald-600 focus:border-red-400 outline-none transition-all text-slate-800 dark:text-slate-100 bg-white dark:bg-[#071510]" placeholder="Masukkan password...">
             
-            <p id="error-msg" class="text-red-500 dark:text-red-400 text-xs font-semibold mb-4 hidden flex items-center gap-1">
+            <p id="error-msg" class="text-red-600 dark:text-red-400 text-xs font-semibold mb-4 hidden flex items-center gap-1">
                 <i data-lucide="x-circle" class="w-4 h-4"></i> Password salah! Silakan coba lagi.
             </p>
             
             <div class="flex gap-2">
-                <button id="back-pass" class="w-1/3 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-200 p-3 rounded-xl font-bold hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">Back</button>
-                <button id="submit-pass" class="w-2/3 bg-orange-500 text-white p-3 rounded-xl font-bold hover:bg-orange-600 transition-colors shadow-md shadow-orange-100 dark:shadow-none">Buka</button>
+                <button id="back-pass" class="w-1/3 bg-slate-100 dark:bg-emerald-900 text-slate-600 dark:text-emerald-100 p-3 rounded-xl font-bold hover:bg-slate-200 dark:hover:bg-emerald-800 transition-colors">Back</button>
+                <button id="submit-pass" class="w-2/3 bg-red-700 text-white p-3 rounded-xl font-bold hover:bg-red-800 transition-colors shadow-md shadow-red-100 dark:shadow-none">Buka</button>
             </div>
         </div>
     </div>
@@ -289,6 +336,25 @@
         themeToggle.addEventListener('click', () => {
             htmlEl.classList.toggle('dark');
         });
+
+        // Generator efek salju jatuh ringan
+        function createSnowflakes() {
+            const container = document.getElementById('snow-container');
+            if (!container) return;
+            const symbols = ['❄', '❅', '•'];
+            const count = 28;
+            for (let i = 0; i < count; i++) {
+                const flake = document.createElement('span');
+                flake.className = 'snowflake';
+                flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.fontSize = (Math.random() * 12 + 8) + 'px';
+                flake.style.animationDuration = (Math.random() * 8 + 7) + 's';
+                flake.style.animationDelay = (Math.random() * 8) + 's';
+                container.appendChild(flake);
+            }
+        }
+        createSnowflakes();
 
         const modal = document.getElementById('password-modal');
         const modalBox = document.getElementById('modal-box');
@@ -315,7 +381,7 @@
         document.getElementById('back-pass').onclick = closeModal;
 
         const verifyPassword = () => {
-            if(passInput.value === 'tuglo') {
+            if (passInput.value === 'tuglo') {
                 window.open(pending, '_blank');
                 closeModal();
             } else {
@@ -378,7 +444,6 @@
             const el = document.getElementById('daily-quote');
             if (!el) return;
             const today = new Date();
-            // Hitung urutan hari sejak awal tahun agar kutipan berganti otomatis setiap hari
             const startOfYear = new Date(today.getFullYear(), 0, 0);
             const diff = today - startOfYear;
             const dayOfYear = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -386,10 +451,6 @@
             el.textContent = dailyQuotes[index];
         }
         tampilkanKutipanHarian();
-
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('service-worker.js');
-        }
     </script>
 </body>
 </html>
